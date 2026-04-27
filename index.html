@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoScaling</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .script-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .script-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .script-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .script-title {
+            font-size: 1.3em;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .copy-btn:hover {
+            background: #764ba2;
+            transform: scale(1.05);
+        }
+
+        .copy-btn:active {
+            transform: scale(0.95);
+        }
+
+        .copy-btn.copied {
+            background: #4caf50;
+        }
+
+        .copy-btn.copied::after {
+            content: ' ✓ Copied!';
+        }
+
+        .code-block {
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 20px;
+            overflow-x: auto;
+            margin-top: 15px;
+        }
+
+        .code-block code {
+            font-family: 'Courier New', monospace;
+            color: #333;
+            font-size: 0.95em;
+            line-height: 1.6;
+            white-space: pre;
+        }
+
+        .script-description {
+            color: #666;
+            font-size: 0.95em;
+            margin-top: 10px;
+            padding: 10px;
+            background: #f9f9f9;
+            border-left: 3px solid #667eea;
+            border-radius: 3px;
+        }
+
+        .copy-icon {
+            font-size: 1.1em;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .script-card {
+                padding: 20px;
+            }
+
+            .copy-btn {
+                padding: 8px 15px;
+                font-size: 0.8em;
+            }
+
+            .code-block {
+                padding: 15px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>� AutoScaling</h1>
+
+        <div class="script-card">
+            <div class="script-header">
+                <span class="script-title">Load Balancer Setup</span>
+            </div>
+            <button class="copy-btn" onclick="copyToClipboard(this)">
+                <span class="copy-icon">📋</span> Copy
+            </button>
+            <div class="code-block">
+                <code>#!/bin/bash
+yum update -y
+yum install -y httpd
+
+systemctl start httpd
+systemctl enable httpd
+echo "&lt;h1&gt;Welcome to Auto Scaling Server ${hostname -f}&lt;/h1&gt;" &gt; /var/www/html/index.html</code>
+            </div>
+            <div class="script-description">
+                This script updates the system, installs Apache HTTP Server (httpd), starts it, enables it to run on boot, and creates a welcome page with the server hostname.
+            </div>
+        </div>
+
+        <div class="script-card">
+            <div class="script-header">
+                <span class="script-title">AutoScaling Server Setup</span>
+            </div>
+            <button class="copy-btn" onclick="copyToClipboard(this)">
+                <span class="copy-icon">📋</span> Copy
+            </button>
+            <div class="code-block">
+                <code>#!/bin/bash
+yum update -y
+yum install -y httpd
+
+systemctl start httpd
+systemctl enable httpd
+echo "&lt;h1&gt;Welcome to Auto Scaling Server ${hostname -f}&lt;/h1&gt;" &gt; /var/www/html/index.html</code>
+            </div>
+            <div class="script-description">
+                This script sets up an auto-scaling server instance. It updates the system, installs Apache HTTP Server (httpd), starts it, enables it to run on boot, and creates a welcome page with the server hostname.
+            </div>
+        </div>
+
+        <div class="script-card">
+            <div class="script-header">
+                <span class="script-title">Docker Installation & Setup</span>
+            </div>
+            <button class="copy-btn" onclick="copyToClipboard(this)">
+                <span class="copy-icon">📋</span> Copy
+            </button>
+            <div class="code-block">
+                <code>#!/bin/bash
+sudo apt-get update
+sudo apt-get install -y docker.io
+
+sudo systemctl start docker
+sudo systemctl enable docker
+sudo usermod -aG docker ${USER}
+sudo docker --version
+echo "&lt;h1&gt;Docker is ready!&lt;/h1&gt;" &gt; /var/www/html/index.html</code>
+            </div>
+            <div class="script-description">
+                This script installs Docker on Ubuntu/Debian systems, starts the Docker daemon, enables it on boot, adds the current user to the docker group, and verifies the installation.
+            </div>
+        </div>
+
+        <div class="script-card">
+            <div class="script-header">
+                <span class="script-title">Step 1: Login to Ubuntu Machine</span>
+            </div>
+            <button class="copy-btn" onclick="copyToClipboard(this)">
+                <span class="copy-icon">📋</span> Copy
+            </button>
+            <div class="code-block">
+                <code>ssh -i your-key.pem ubuntu@your-public-ip
+ssh -i docker.pem ubuntu@13.xx.xx.xx
+sudo su -</code>
+            </div>
+            <div class="script-description">
+                Connect to your EC2 instance via SSH and switch to root user.
+            </div>
+        </div>
+
+        <div class="script-card">
+            <div class="script-header">
+                <span class="script-title">Step 2: Install Docker</span>
+            </div>
+            <button class="copy-btn" onclick="copyToClipboard(this)">
+                <span class="copy-icon">📋</span> Copy
+            </button>
+            <div class="code-block">
+                <code>curl -fsSL https://get.docker.com -o get-docker.sh
+sh get-docker.sh
+docker --version
+systemctl start docker
+systemctl enable docker</code>
+            </div>
+            <div class="script-description">
+                Download and install Docker, verify installation, start the service, and enable it on boot.
+            </div>
+        </div>
+
+        <div class="script-card">
+            <div class="script-header">
+                <span class="script-title">Step 3: Check Existing Images</span>
+            </div>
+            <button class="copy-btn" onclick="copyToClipboard(this)">
+                <span class="copy-icon">📋</span> Copy
+            </button>
+            <div class="code-block">
+                <code>docker images</code>
+            </div>
+            <div class="script-description">
+                View all available Docker images on your system.
+            </div>
+        </div>
+
+        <div class="script-card">
+            <div class="script-header">
+                <span class="script-title">Step 4: Pull Docker Images</span>
+            </div>
+            <button class="copy-btn" onclick="copyToClipboard(this)">
+                <span class="copy-icon">📋</span> Copy
+            </button>
+            <div class="code-block">
+                <code>docker pull tomee
+docker pull ubuntu
+docker pull jenkins/jenkins:lts
+docker images</code>
+            </div>
+            <div class="script-description">
+                Pull Tomee, Ubuntu, and Jenkins images from Docker Hub and list all downloaded images.
+            </div>
+        </div>
+
+        <div class="script-card">
+            <div class="script-header">
+                <span class="script-title">Step 5: Create Container from Tomee</span>
+            </div>
+            <button class="copy-btn" onclick="copyToClipboard(this)">
+                <span class="copy-icon">📋</span> Copy
+            </button>
+            <div class="code-block">
+                <code>docker run --name c1 -p 7070:8080 tomee
+# Open browser: http://Public-IP:7070
+docker stop c1
+docker rm -f c1</code>
+            </div>
+            <div class="script-description">
+                Run Tomee container, access via browser, then stop and remove it.
+            </div>
+        </div>
+
+        <div class="script-card">
+            <div class="script-header">
+                <span class="script-title">Step 6: Run Tomee in Detached Mode</span>
+            </div>
+            <button class="copy-btn" onclick="copyToClipboard(this)">
+                <span class="copy-icon">📋</span> Copy
+            </button>
+            <div class="code-block">
+                <code>docker run --name mytomcat -p 7070:8080 -d tomee
+docker container ls
+docker ps</code>
+            </div>
+            <div class="script-description">
+                Run Tomee in background (detached mode) and list running containers.
+            </div>
+        </div>
+
+        <div class="script-card">
+            <div class="script-header">
+                <span class="script-title">Step 7: Run Jenkins</span>
+            </div>
+            <button class="copy-btn" onclick="copyToClipboard(this)">
+                <span class="copy-icon">📋</span> Copy
+            </button>
+            <div class="code-block">
+                <code>docker run --name myjenkins -p 9090:8080 -d jenkins/jenkins:lts
+# Open browser: http://Public-IP:9090
+docker exec myjenkins cat /var/jenkins_home/secrets/initialAdminPassword</code>
+            </div>
+            <div class="script-description">
+                Run Jenkins container in detached mode and retrieve the admin password for initial setup.
+            </div>
+        </div>
+
+        <div class="script-card">
+            <div class="script-header">
+                <span class="script-title">Step 8: Create Ubuntu Container</span>
+            </div>
+            <button class="copy-btn" onclick="copyToClipboard(this)">
+                <span class="copy-icon">📋</span> Copy
+            </button>
+            <div class="code-block">
+                <code>docker run --name myubuntu -it ubuntu
+whoami
+exit</code>
+            </div>
+            <div class="script-description">
+                Run Ubuntu container in interactive mode, check current user, and exit.
+            </div>
+        </div>
+
+        <div class="script-card">
+            <div class="script-header">
+                <span class="script-title">Step 9: Run Nginx with Auto Pull</span>
+            </div>
+            <button class="copy-btn" onclick="copyToClipboard(this)">
+                <span class="copy-icon">📋</span> Copy
+            </button>
+            <div class="code-block">
+                <code>docker run --name appserver -P -d nginx
+docker port appserver
+# Example: 80/tcp -> 0.0.0.0:32768
+# Open browser: http://Public-IP:32768</code>
+            </div>
+            <div class="script-description">
+                Run Nginx container with automatic port mapping and check the mapped port.
+            </div>
+        </div>
+
+        <div class="script-card">
+            <div class="script-header">
+                <span class="script-title">Step 10: Check Containers</span>
+            </div>
+            <button class="copy-btn" onclick="copyToClipboard(this)">
+                <span class="copy-icon">📋</span> Copy
+            </button>
+            <div class="code-block">
+                <code>docker container ls
+docker ps
+docker ps -a</code>
+            </div>
+            <div class="script-description">
+                View running containers, and all containers (running and stopped).
+            </div>
+        </div>
+
+        <div class="script-card">
+            <div class="script-header">
+                <span class="script-title">Extra Useful Commands</span>
+            </div>
+            <button class="copy-btn" onclick="copyToClipboard(this)">
+                <span class="copy-icon">📋</span> Copy
+            </button>
+            <div class="code-block">
+                <code>docker restart mytomcat
+docker start mytomcat
+docker stop mytomcat
+docker logs mytomcat
+docker exec -it myubuntu bash</code>
+            </div>
+            <div class="script-description">
+                Essential commands for managing containers: restart, start, stop, view logs, and enter running container shell.
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function copyToClipboard(button) {
+            // Get the code content from the nearest code-block
+            const codeBlock = button.closest('.script-card').querySelector('code');
+            const text = codeBlock.innerText;
+
+            // Copy to clipboard
+            navigator.clipboard.writeText(text).then(() => {
+                // Change button appearance
+                const originalText = button.innerHTML;
+                button.classList.add('copied');
+                button.innerHTML = '<span class="copy-icon">✓</span> Copied!';
+
+                // Reset after 2 seconds
+                setTimeout(() => {
+                    button.classList.remove('copied');
+                    button.innerHTML = originalText;
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy:', err);
+                alert('Failed to copy to clipboard');
+            });
+        }
+    </script>
+</body>
+</html>
